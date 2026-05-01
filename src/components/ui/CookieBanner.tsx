@@ -1,0 +1,204 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+const STORAGE_KEY = "piccka_cookie_consent";
+
+type Prefs = {
+  functional: boolean;
+  analytics: boolean;
+};
+
+function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void }) {
+  return (
+    <button
+      onClick={onChange}
+      role="switch"
+      aria-checked={checked}
+      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+        checked ? "bg-orange-brand" : "bg-dark/15"
+      }`}
+    >
+      <span
+        className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-200 ${
+          checked ? "translate-x-[18px]" : "translate-x-[2px]"
+        }`}
+      />
+    </button>
+  );
+}
+
+export default function CookieBanner() {
+  const [open, setOpen] = useState(false);
+  const [hasConsent, setHasConsent] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs>({ functional: false, analytics: false });
+
+  useEffect(() => {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      setHasConsent(true);
+      setPrefs(JSON.parse(stored));
+    } else {
+      setOpen(true);
+    }
+  }, []);
+
+  const save = (p: Prefs) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+    setPrefs(p);
+    setHasConsent(true);
+    setOpen(false);
+  };
+
+  const toggle = (key: keyof Prefs) =>
+    setPrefs((p) => ({ ...p, [key]: !p[key] }));
+
+  return (
+    <>
+      {/* Floating cookie button — bottom left */}
+      {hasConsent && !open && (
+        <div className="fixed bottom-6 left-6 z-50 flex flex-col items-center gap-2">
+          {/* Cookie settings button */}
+          <div className="group relative">
+            <button
+              onClick={() => setOpen(true)}
+              aria-label="Preferencje cookies"
+              className="w-11 h-11 rounded-full bg-cream border border-orange-brand/30 flex items-center justify-center shadow-md hover:border-orange-brand hover:scale-105 transition-all duration-200"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-orange-dark">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.5" />
+                <circle cx="8.5" cy="9" r="1.5" fill="currentColor" />
+                <circle cx="15" cy="8.5" r="1" fill="currentColor" />
+                <circle cx="14.5" cy="15" r="1.5" fill="currentColor" />
+                <circle cx="9" cy="14.5" r="1" fill="currentColor" />
+                <circle cx="12" cy="11.5" r="0.8" fill="currentColor" />
+              </svg>
+            </button>
+            <span className="pointer-events-none absolute bottom-0 left-13 whitespace-nowrap bg-dark text-cream text-[10px] font-semibold px-3 py-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              Preferencje cookies
+            </span>
+          </div>
+
+          {/* Privacy policy icon */}
+          <div className="group relative">
+            <Link
+              to="/polityka-prywatnosci"
+              aria-label="Polityka prywatności"
+              className="w-11 h-11 rounded-full bg-cream border border-orange-brand/30 flex items-center justify-center shadow-md hover:border-orange-brand hover:scale-105 transition-all duration-200"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-orange-dark">
+                <path d="M12 2L4 6v6c0 5 3.5 9.3 8 10.5C16.5 21.3 20 17 20 12V6l-8-4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <span className="pointer-events-none absolute bottom-0 left-13 whitespace-nowrap bg-dark text-cream text-[10px] font-semibold px-3 py-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              Polityka prywatności
+            </span>
+          </div>
+        </div>
+      )}
+
+      {/* Modal */}
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-end sm:justify-start p-4 sm:p-6">
+          {/* Backdrop — no blur for performance */}
+          <div
+            className="absolute inset-0 bg-dark/30"
+            onClick={() => hasConsent && setOpen(false)}
+          />
+
+          <div className="relative w-full sm:max-w-md bg-cream border border-dark/8 rounded-2xl shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="px-6 pt-6 pb-4 border-b border-dark/8">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="text-dark font-black text-base tracking-tight">
+                  Ustawienia prywatności
+                </h2>
+                {hasConsent && (
+                  <button
+                    onClick={() => setOpen(false)}
+                    className="w-7 h-7 rounded-full flex items-center justify-center text-dark/30 hover:text-dark/70 transition-colors"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                      <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                )}
+              </div>
+              <p className="text-dark/45 text-xs leading-relaxed">
+                Używamy plików cookie do obsługi formularza kontaktowego oraz
+                analizy ruchu na stronie. Możesz dostosować swoje preferencje poniżej.
+              </p>
+            </div>
+
+            {/* Categories */}
+            <div className="px-6 py-5 space-y-5">
+              {/* Niezbędne */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-dark text-sm font-bold">Niezbędne</span>
+                  <span className="text-orange-brand text-[10px] font-semibold uppercase tracking-widest">
+                    Zawsze aktywne
+                  </span>
+                </div>
+                <p className="text-dark/40 text-xs leading-relaxed">
+                  Wymagane do działania formularza kontaktowego i podstawowych
+                  funkcji strony. Nie mogą być wyłączone.
+                </p>
+              </div>
+
+              <div className="h-px bg-dark/8" />
+
+              {/* Funkcjonalne */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-dark text-sm font-bold">Funkcjonalne</span>
+                  <Toggle checked={prefs.functional} onChange={() => toggle("functional")} />
+                </div>
+                <p className="text-dark/40 text-xs leading-relaxed">
+                  Zapamiętują Twoje preferencje i poprawiają komfort korzystania
+                  ze strony przy kolejnych wizytach.
+                </p>
+              </div>
+
+              <div className="h-px bg-dark/8" />
+
+              {/* Analityka */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-dark text-sm font-bold">Analityka</span>
+                  <Toggle checked={prefs.analytics} onChange={() => toggle("analytics")} />
+                </div>
+                <p className="text-dark/40 text-xs leading-relaxed">
+                  Pomagają nam zrozumieć, jak odwiedzający korzystają ze strony
+                  (liczba wizyt, czas spędzony na stronie).
+                </p>
+              </div>
+            </div>
+
+            {/* Buttons */}
+            <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2">
+              <button
+                onClick={() => save({ functional: false, analytics: false })}
+                className="flex-1 py-2.5 border border-dark/15 hover:border-dark/30 text-dark/40 hover:text-dark/70 text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+              >
+                Odrzuć wszystkie
+              </button>
+              <button
+                onClick={() => save(prefs)}
+                className="flex-1 py-2.5 border border-orange-brand/40 hover:border-orange-brand text-orange-brand text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+              >
+                Zapisz wybór
+              </button>
+              <button
+                onClick={() => save({ functional: true, analytics: true })}
+                className="flex-1 py-2.5 bg-orange-dark hover:bg-orange-brand text-white text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+              >
+                Akceptuj wszystkie
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
