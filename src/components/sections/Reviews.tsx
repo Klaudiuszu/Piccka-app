@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReveal } from "../../hooks/useReveal";
 import { reviews } from "../../data/reviews";
 import ReviewCard from "../ui/ReviewCard";
@@ -19,8 +19,38 @@ export default function Reviews() {
   const nav = (dir: number) => setIndex((i) => Math.min(Math.max(i + dir, 0), MAX));
   const goTo = (i: number) => setIndex(i);
 
+  // Mobile: native horizontal scroll (swipe) — index follows the scroll position
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const [mobileHeight, setMobileHeight] = useState<number | null>(null);
+
+  // Reviews differ a lot in length — the track follows the height of the current card
+  // instead of reserving space for the longest one.
+  useEffect(() => {
+    const card = mobileTrackRef.current?.children[mobileIndex]?.firstElementChild;
+    if (!(card instanceof HTMLElement)) return;
+    const observer = new ResizeObserver(() => {
+      if (card.offsetHeight > 0) setMobileHeight(card.offsetHeight);
+    });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [mobileIndex]);
+
+  const handleMobileScroll = () => {
+    const el = mobileTrackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    setMobileIndex(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  const scrollMobile = (i: number) => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const target = Math.min(Math.max(i, 0), reviews.length - 1);
+    el.scrollTo({ left: target * el.clientWidth, behavior: "smooth" });
+  };
+
   return (
-    <section id="opinie" className="relative py-24 px-4 bg-cream-dark">
+    <section id="opinie" className="relative py-16 sm:py-24 px-4 bg-cream-dark overflow-hidden">
       {/* Background pizza decorations */}
       <img src="/images/cotto.png"       aria-hidden="true" className="pointer-events-none select-none absolute top-[6%] left-[2%] w-56 opacity-[0.07]" style={{ transform: "rotate(97deg)" }} />
       <img src="/images/margherieta.png" aria-hidden="true" className="pointer-events-none select-none absolute bottom-[8%] right-[20%] w-48 opacity-[0.06]" style={{ transform: "rotate(-44deg)" }} />
@@ -28,7 +58,7 @@ export default function Reviews() {
 
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div ref={headerRef} className="fade-up mb-12">
+        <div ref={headerRef} className="fade-up mb-8 sm:mb-12">
           <p className="text-accent text-sm font-semibold tracking-[0.3em] uppercase mb-4">
             Opinie gości
           </p>
@@ -36,7 +66,7 @@ export default function Reviews() {
             <span className="text-dark">Co o nas</span>{' '}
             <span className="text-orange-brand">mówią</span>
           </h2>
-          <p className="text-dark/50 text-lg font-semibold uppercase tracking-wide">
+          <p className="text-dark/50 text-base sm:text-lg font-semibold uppercase tracking-wide">
             Zaufało nam już wiele par i firm
           </p>
         </div>
@@ -103,31 +133,32 @@ export default function Reviews() {
           </button>
         </div>
 
-        {/* ── Mobile carousel (1 card) ───────────────────────────────────── */}
-        <div className="sm:hidden relative">
-          <div className="overflow-hidden">
-            <div
-              className="flex"
-              style={{
-                transform: `translateX(calc(-${index} * 100%))`,
-                transition: "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
-              }}
-            >
-              {reviews.map((r) => (
-                <div key={r.id} style={{ flex: "0 0 100%", padding: "0 4px" }}>
-                  <ReviewCard review={r} />
-                </div>
-              ))}
-            </div>
+        {/* ── Mobile carousel (1 card, native swipe via scroll-snap) ─────── */}
+        <div className="sm:hidden">
+          <div
+            ref={mobileTrackRef}
+            onScroll={handleMobileScroll}
+            className="flex items-start overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain -mx-4 py-2 transition-[height] duration-300 ease-out"
+            style={{
+              // +16px = the track's vertical padding (room for the card shadow)
+              height: mobileHeight !== null ? mobileHeight + 16 : undefined,
+            }}
+          >
+            {reviews.map((r) => (
+              <div key={r.id} className="snap-center shrink-0 basis-full px-4">
+                <ReviewCard review={r} />
+              </div>
+            ))}
           </div>
 
-          <div className="flex justify-center gap-3 mt-4">
+          <div className="flex items-center justify-between gap-3 mt-4">
             <button
-              onClick={() => nav(-1)}
-              disabled={index === 0}
-              className="w-9 h-9 rounded-full bg-white shadow border border-dark/8 flex items-center justify-center text-dark/50 hover:text-orange-brand disabled:opacity-30"
+              onClick={() => scrollMobile(mobileIndex - 1)}
+              disabled={mobileIndex === 0}
+              aria-label="Poprzednia opinia"
+              className="w-11 h-11 shrink-0 rounded-full bg-white shadow border border-dark/8 flex items-center justify-center text-dark/50 disabled:opacity-30"
             >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M10 3L5 8l5 5"
                   stroke="currentColor"
@@ -137,12 +168,27 @@ export default function Reviews() {
                 />
               </svg>
             </button>
+
+            <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
+              {reviews.map((r, i) => (
+                <span
+                  key={r.id}
+                  className={`rounded-full transition-all duration-300 ${
+                    i === mobileIndex
+                      ? "w-4 h-1.5 bg-orange-brand"
+                      : "w-1.5 h-1.5 bg-dark/20"
+                  }`}
+                />
+              ))}
+            </div>
+
             <button
-              onClick={() => nav(1)}
-              disabled={index >= reviews.length - 1}
-              className="w-9 h-9 rounded-full bg-white shadow border border-dark/8 flex items-center justify-center text-dark/50 hover:text-orange-brand disabled:opacity-30"
+              onClick={() => scrollMobile(mobileIndex + 1)}
+              disabled={mobileIndex >= reviews.length - 1}
+              aria-label="Następna opinia"
+              className="w-11 h-11 shrink-0 rounded-full bg-white shadow border border-dark/8 flex items-center justify-center text-dark/50 disabled:opacity-30"
             >
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M6 3l5 5-5 5"
                   stroke="currentColor"
@@ -156,11 +202,12 @@ export default function Reviews() {
         </div>
 
         {/* Dot indicators (desktop: MAX+1 positions) */}
-        <div className="flex justify-center gap-1.5 mt-6">
+        <div className="hidden sm:flex justify-center gap-1.5 mt-6">
           {Array.from({ length: MAX + 1 }).map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
+              aria-label={`Opinia ${i + 1}`}
               className={`rounded-full transition-all duration-300 ${
                 i === index
                   ? "w-5 h-1.5 bg-orange-brand"

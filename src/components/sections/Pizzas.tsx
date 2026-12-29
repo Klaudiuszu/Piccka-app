@@ -165,9 +165,6 @@ const slices: Slice[] = [
   { id: 5, startAngle: 300, label: 'Salame',              desc: 'Sos pomidorowy, salami piccante, mozarella',          side: 'left'  },
 ];
 
-const leftSlices  = [slices[5], slices[4], slices[3]];
-const rightSlices = [slices[0], slices[1], slices[2]];
-
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function Pizzas() {

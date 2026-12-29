@@ -17,7 +17,133 @@ const eventTypes = [
   "Inne",
 ];
 
+const SPARKLE_PATH =
+  "M10 1 L11.2 8.8 L19 10 L11.2 11.2 L10 19 L8.8 11.2 L1 10 L8.8 8.8 Z";
+
 export default function Contact() {
+  const dispatch = useAppDispatch();
+  const status = useAppSelector((state) => state.contact.status);
+
+  // Separate components so the form mounts fresh (and re-runs its reveal
+  // animation) when the user comes back from the success screen.
+  return status === "success" ? (
+    <ContactSuccess onReset={() => dispatch(resetForm())} />
+  ) : (
+    <ContactForm />
+  );
+}
+
+function ContactSuccess({ onReset }: { onReset: () => void }) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // The form is much taller than this screen (especially on phones), so
+  // without this the user would be left looking at the footer.
+  useEffect(() => {
+    sectionRef.current?.scrollIntoView({ block: "start" });
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="kontakt"
+      className="relative bg-dark-section overflow-hidden md:scroll-mt-20"
+    >
+      {/* Background pizza decorations */}
+      <img
+        src="/images/margherieta.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -top-12 -right-10 w-52 lg:w-64 opacity-[0.10]"
+        style={{ transform: "rotate(143deg)" }}
+      />
+      <img
+        src="/images/salamipicante.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-14 -left-10 w-48 lg:w-60 opacity-[0.10]"
+        style={{ transform: "rotate(52deg)" }}
+      />
+      <img
+        src="/images/parma.png"
+        alt=""
+        aria-hidden="true"
+        className="hidden lg:block pointer-events-none select-none absolute bottom-[6%] right-[30%] w-36 opacity-[0.06]"
+        style={{ transform: "rotate(-34deg)" }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center lg:min-h-175">
+        {/* Mascot on a cream "plate" */}
+        <div className="flex items-center justify-center pt-16 lg:py-16 px-8 lg:px-12">
+          <div className="success-pop relative w-52 sm:w-64 lg:w-96 aspect-square">
+            <div className="absolute inset-0 rounded-full bg-cream shadow-2xl" />
+            <div className="absolute inset-3 lg:inset-5 rounded-full border-2 border-dashed border-accent/40" />
+            <img
+              src="/images/OnlyLogo.png"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 m-auto h-[72%] w-auto"
+              style={{ transform: "rotate(-6deg)" }}
+            />
+            <svg
+              className="success-twinkle absolute -top-2 right-2 lg:right-6 w-6 lg:w-9 text-accent"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={SPARKLE_PATH} />
+            </svg>
+            <svg
+              className="success-twinkle absolute top-[38%] -left-6 lg:-left-10 w-4 lg:w-6 text-orange-light"
+              style={{ animationDelay: "0.8s" }}
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={SPARKLE_PATH} />
+            </svg>
+            <svg
+              className="success-twinkle absolute bottom-3 -right-4 lg:-right-8 w-5 lg:w-7 text-accent"
+              style={{ animationDelay: "1.6s" }}
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d={SPARKLE_PATH} />
+            </svg>
+          </div>
+        </div>
+
+        <div
+          role="status"
+          className="success-rise pt-10 pb-16 lg:py-16 px-8 lg:px-14 text-center lg:text-left"
+        >
+          <p className="text-orange-light text-xs font-semibold tracking-[0.3em] uppercase mb-4">
+            Wiadomość wysłana
+          </p>
+          <h2 className="text-[2rem] sm:text-5xl lg:text-[clamp(2.25rem,3.8vw,3.5rem)] font-black uppercase leading-none tracking-tight text-white mb-6">
+            Dziękujemy
+            <br />
+            <span className="text-accent">za wiadomość!</span>
+          </h2>
+          <p className="text-white/60 text-sm sm:text-base leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
+            Twoje zapytanie już do nas dotarło. Odezwiemy się najszybciej, jak
+            to możliwe — z{"\u00A0"}potwierdzeniem dostępności i{"\u00A0"}
+            szczegółami oferty.
+          </p>
+          <button
+            type="button"
+            onClick={onReset}
+            className="w-full sm:w-auto px-6 sm:px-10 py-4 bg-accent hover:bg-orange-light text-white font-black text-xs sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase rounded-full transition-colors"
+          >
+            Wyślij kolejne zapytanie
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactForm() {
   const dispatch = useAppDispatch();
   const { fields, status } = useAppSelector((state) => state.contact);
 
@@ -47,39 +173,14 @@ export default function Contact() {
     dispatch(submitContact(fields));
   };
 
-  if (status === "success") {
-    return (
-      <section
-        id="kontakt"
-        className="relative py-32 px-4 bg-dark-section overflow-hidden"
-      >
-        <div className="max-w-xl mx-auto text-center relative z-10">
-          <div className="text-6xl mb-6">🍕</div>
-          <h2 className="text-3xl font-black text-white mb-4">
-            Dziękujemy za wiadomość!
-          </h2>
-          <p className="text-white/60 text-lg mb-8">
-            Odezwiemy się najszybciej jak to możliwe.
-          </p>
-          <button
-            onClick={() => dispatch(resetForm())}
-            className="px-8 py-3 bg-accent hover:bg-orange-light text-white font-bold rounded-full transition-colors"
-          >
-            Wyślij kolejne zapytanie
-          </button>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="kontakt" className="relative bg-dark-section">
 <div ref={sectionRef} className="fade-up relative z-30 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-175">
-          <div className="relative flex items-center justify-center py-4 px-8 lg:px-12">
+          <div className="relative flex items-center justify-center pt-10 pb-2 lg:py-4 px-8 lg:px-12">
             <div
               ref={photoRef}
-              className="relative w-full max-w-sm lg:max-w-md lg:-my-28"
+              className="relative w-full max-w-60 sm:max-w-sm lg:max-w-md lg:-my-28"
               style={{ transform: "rotate(-4deg) translateY(12px)", zIndex: 10 }}
             >
               <div
@@ -88,13 +189,14 @@ export default function Contact() {
                 <img
                   src="/images/pizzaE.jpg"
                   alt="Piccka — mobilna pizzeria"
+                  loading="lazy"
                   className="w-full h-auto object-cover block"
                   style={{ aspectRatio: "0.75" }}
                 />
               </div>
             </div>
           </div>
-          <div className="py-16 px-8 lg:px-14 flex flex-col justify-cente">
+          <div className="pt-10 pb-14 sm:py-16 px-5 sm:px-8 lg:px-14 flex flex-col justify-center">
             <p className="text-orange-light text-xs font-semibold tracking-[0.3em] uppercase mb-3">
               Kontakt
             </p>
@@ -117,10 +219,11 @@ export default function Contact() {
                   <input
                     type="text"
                     required
+                    autoComplete="name"
                     value={fields.name}
                     onChange={(e) => handleChange("name", e.target.value)}
                     placeholder="Jan Kowalski"
-                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -130,10 +233,12 @@ export default function Contact() {
                   <input
                     type="email"
                     required
+                    autoComplete="email"
+                    inputMode="email"
                     value={fields.email}
                     onChange={(e) => handleChange("email", e.target.value)}
                     placeholder="jan@example.com"
-                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -141,61 +246,76 @@ export default function Contact() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
-                    Telefon
+                    Lokalizacja
                   </label>
                   <input
-                    type="tel"
-                    value={fields.phone}
-                    onChange={(e) => handleChange("phone", e.target.value)}
-                    placeholder="+48 000 000 000"
-                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                    type="text"
+                    value={fields.location}
+                    onChange={(e) => handleChange("location", e.target.value)}
+                    placeholder="Miejscowość / adres eventu"
+                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors"
                   />
                 </div>
                 <div>
                   <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
-                    Rodzaj eventu *
+                    Liczba gości
                   </label>
-                  <div className="relative">
-                    <select
-                      required
-                      value={fields.eventType}
-                      onChange={(e) =>
-                        handleChange("eventType", e.target.value)
-                      }
-                      className="w-full bg-white/10 border border-white/15 focus:border-accent text-white rounded-xl px-4 py-3 text-sm outline-none transition-colors appearance-none cursor-pointer pr-10"
+                  <input
+                    type="number"
+                    min={0}
+                    inputMode="numeric"
+                    value={fields.guestCount}
+                    onChange={(e) =>
+                      handleChange("guestCount", e.target.value)
+                    }
+                    placeholder="np. 50"
+                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                  Rodzaj eventu *
+                </label>
+                <div className="relative">
+                  <select
+                    required
+                    value={fields.eventType}
+                    onChange={(e) => handleChange("eventType", e.target.value)}
+                    className="w-full bg-white/10 border border-white/15 focus:border-accent text-white rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors appearance-none cursor-pointer pr-10"
+                  >
+                    <option
+                      value=""
+                      disabled
+                      style={{ backgroundColor: "#173317" }}
                     >
+                      Wybierz...
+                    </option>
+                    {eventTypes.map((t) => (
                       <option
-                        value=""
-                        disabled
+                        key={t}
+                        value={t}
                         style={{ backgroundColor: "#173317" }}
                       >
-                        Wybierz...
+                        {t}
                       </option>
-                      {eventTypes.map((t) => (
-                        <option
-                          key={t}
-                          value={t}
-                          style={{ backgroundColor: "#173317" }}
-                        >
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                    {/* Custom dropdown arrow */}
-                    <svg
-                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </div>
+                    ))}
+                  </select>
+                  {/* Custom dropdown arrow */}
+                  <svg
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
                 </div>
               </div>
 
@@ -208,8 +328,8 @@ export default function Contact() {
                   rows={4}
                   value={fields.message}
                   onChange={(e) => handleChange("message", e.target.value)}
-                  placeholder="Napisz o swojej imprezie — data, miejscowość, przewidywana liczba gości..."
-                  className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-sm outline-none transition-colors resize-none"
+                  placeholder="Napisz o swojej imprezie — data, dodatkowe szczegóły..."
+                  className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors resize-none"
                 />
               </div>
 

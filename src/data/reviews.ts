@@ -92,4 +92,25 @@ export const reviews: Review[] = [
     text: 'To był świetny wybór! Nasi goście byli zachwyceni. Klaudia i Klaudiusz podnieśli jakość zabawy weselnej nie tylko przez zrobienie przepysznej pizzy, ale także dzięki swojej energii i otwartości do gości. Kontakt był zawsze bezproblemowy – kulturalni, konkretni i z bardzo przyjaznym nastawieniem. Polecam gorąco, było warto 😁',
     rating: 5,
   },
+  {
+    id: 'r14',
+    author: 'Przemysław',
+    event: 'Wesele · Stefanów Ruszkowski · czerwiec 2026',
+    text: 'Klaudiusz i ekipa to cudowni, pozytywni ludzie z ogromną pasją, którą czuć nie tylko w smaku pizzy, ale też w całej atmosferze, jaką tworzą wokół swojego stanowiska. Goście byli zachwyceni zarówno jedzeniem, jak i serdeczną obsługą. Ich stanowisko wyglądało pięknie, a sama pizza stała się jedną z największych atrakcji imprezy. Na miejsce przybyli przygotowani, wszystko odbyło się zgodnie z umową i niemal bez naszego udziału.',
+    rating: 5,
+  },
+  {
+    id: 'r15',
+    author: 'Magda i Piotrek',
+    event: 'Wesele · Chocicza Wielka · czerwiec 2026',
+    text: 'Bez wątpienia Piccka to jedna z najlepszych pizz jakie jedliśmy, wspaniałe ciasto i składniki, ale to nie wszystko... Klaudiusz jest prawdziwym mistrzem wypieku pizzy, jest też bardzo pozytywną osobą, która chętnie opowiada o pasji do wypieku pizzy. Cała współpraca przebiegła wzorowo, zarówno kontakt przed weselem oraz w jego trakcie - czuliśmy się zopiekowani, goście zachwyceni a my zapamiętamy smak Piccki na długo. Cieszymy się, że była możliwość nawiązania tak cudownej współpracy, odległość nie była żadnym kłopotem. Polecamy! Dziękujemy całej ekipie Piccki za wspaniałą pracę!',
+    rating: 5,
+  },
+  {
+    id: 'r16',
+    author: 'Wiktoria i Mateusz',
+    event: 'Wesele · Maciejówka · czerwiec 2026',
+    text: 'CUDOWNI! Jeśli ktoś szuka przepysznej pizzy z dodatkiem wspaniałych ludzi w obsłudze to zdecydowanie Piccka jest tym czymś! Przecudowni ludzie, najedzeni i zadowoleni goście. Piękny serwis. My jako młodzi - zadbani jak nie wiem. Pozdrawiamy i do zobaczenia! Jesteście wspaniali!!!',
+    rating: 5,
+  },
 ];

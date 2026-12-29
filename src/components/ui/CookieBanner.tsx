@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "../../constants/events";
 
 const STORAGE_KEY = "piccka_cookie_consent";
 
@@ -42,6 +43,13 @@ export default function CookieBanner() {
     }
   }, []);
 
+  // On phones the floating buttons are hidden — the footer link opens the settings instead
+  useEffect(() => {
+    const openSettings = () => setOpen(true);
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
+  }, []);
+
   const save = (p: Prefs) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
     setPrefs(p);
@@ -54,9 +62,9 @@ export default function CookieBanner() {
 
   return (
     <>
-      {/* Floating cookie button — bottom left */}
+      {/* Floating cookie button — bottom left (tablet/desktop only; phones use the footer links) */}
       {hasConsent && !open && (
-        <div className="fixed bottom-6 left-6 z-50 flex flex-col items-center gap-2">
+        <div className="hidden sm:flex fixed bottom-6 left-6 z-50 flex-col items-center gap-2">
           {/* Cookie settings button */}
           <div className="group relative">
             <button
@@ -106,9 +114,9 @@ export default function CookieBanner() {
             onClick={() => hasConsent && setOpen(false)}
           />
 
-          <div className="relative w-full sm:max-w-md bg-cream border border-dark/8 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative w-full sm:max-w-md max-h-[calc(100dvh-2rem)] flex flex-col bg-cream border border-dark/8 rounded-2xl shadow-2xl overflow-hidden">
             {/* Header */}
-            <div className="px-6 pt-6 pb-4 border-b border-dark/8">
+            <div className="shrink-0 px-6 pt-6 pb-4 border-b border-dark/8">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-dark font-black text-base tracking-tight">
                   Ustawienia prywatności
@@ -116,7 +124,8 @@ export default function CookieBanner() {
                 {hasConsent && (
                   <button
                     onClick={() => setOpen(false)}
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-dark/30 hover:text-dark/70 transition-colors"
+                    aria-label="Zamknij"
+                    className="w-9 h-9 -mr-2 rounded-full flex items-center justify-center text-dark/30 hover:text-dark/70 transition-colors"
                   >
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
                       <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -130,8 +139,8 @@ export default function CookieBanner() {
               </p>
             </div>
 
-            {/* Categories */}
-            <div className="px-6 py-5 space-y-5">
+            {/* Categories — the only part that scrolls on short screens, so the buttons stay visible */}
+            <div data-lenis-prevent className="min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-5">
               {/* Niezbędne */}
               <div>
                 <div className="flex items-center justify-between mb-1">
@@ -176,22 +185,22 @@ export default function CookieBanner() {
             </div>
 
             {/* Buttons */}
-            <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2">
+            <div className="shrink-0 px-6 pb-6 pt-3 flex flex-col sm:flex-row gap-2">
               <button
                 onClick={() => save({ functional: false, analytics: false })}
-                className="flex-1 py-2.5 border border-dark/15 hover:border-dark/30 text-dark/40 hover:text-dark/70 text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+                className="flex-1 py-3 sm:py-2.5 border border-dark/15 hover:border-dark/30 text-dark/40 hover:text-dark/70 text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
               >
                 Odrzuć wszystkie
               </button>
               <button
                 onClick={() => save(prefs)}
-                className="flex-1 py-2.5 border border-orange-brand/40 hover:border-orange-brand text-orange-brand text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+                className="flex-1 py-3 sm:py-2.5 border border-orange-brand/40 hover:border-orange-brand text-orange-brand text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
               >
                 Zapisz wybór
               </button>
               <button
                 onClick={() => save({ functional: true, analytics: true })}
-                className="flex-1 py-2.5 bg-orange-dark hover:bg-orange-brand text-white text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+                className="flex-1 py-3 sm:py-2.5 bg-orange-dark hover:bg-orange-brand text-white text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
               >
                 Akceptuj wszystkie
               </button>

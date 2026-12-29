@@ -12,7 +12,8 @@ const initialState: ContactState = {
   fields: {
     name: '',
     email: '',
-    phone: '',
+    location: '',
+    guestCount: '',
     eventType: '',
     message: '',
   },
@@ -27,11 +28,12 @@ export const submitContact = createAsyncThunk(
       import.meta.env.VITE_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
       {
-        from_name:  data.name,
-        from_email: data.email,
-        phone:      data.phone,
-        event_type: data.eventType,
-        message:    data.message,
+        from_name:   data.name,
+        from_email:  data.email,
+        location:    data.location,
+        guest_count: data.guestCount,
+        event_type:  data.eventType,
+        message:     data.message,
       },
       import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
     );

@@ -4,9 +4,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-dark-section overflow-hidden"
+      className="relative min-h-svh lg:min-h-screen bg-dark-section overflow-hidden"
     >
-      <div className="lg:hidden relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div className="lg:hidden relative min-h-svh flex items-center justify-center overflow-hidden">
         <video
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
@@ -19,7 +19,7 @@ export default function Hero() {
         </video>
         <div className="absolute inset-0 bg-dark-section/55" />
 
-        <div className="relative z-10 text-center px-6 pt-24">
+        <div className="relative z-10 text-center px-6 pt-20 pb-10 md:pt-24">
           <p className="text-orange-light text-sm font-semibold tracking-[0.3em] uppercase mb-3">
             Mobilna pizzeria neapolitańska
           </p>

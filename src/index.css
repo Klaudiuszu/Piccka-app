@@ -104,6 +104,71 @@ body {
   transition-delay: 400ms;
 }
 
+/* ── Contact success screen ─────────────────────────────────────────────── */
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes success-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes success-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.success-pop {
+  animation: success-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.success-rise > * {
+  animation: success-rise 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.success-rise > *:nth-child(1) {
+  animation-delay: 150ms;
+}
+.success-rise > *:nth-child(2) {
+  animation-delay: 230ms;
+}
+.success-rise > *:nth-child(3) {
+  animation-delay: 310ms;
+}
+.success-rise > *:nth-child(4) {
+  animation-delay: 390ms;
+}
+.success-twinkle {
+  animation: success-twinkle 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .success-pop,
+  .success-rise > *,
+  .success-twinkle {
+    animation: none;
+  }
+}
+
 @media (min-width: 768px) {
   ::-webkit-scrollbar {
     width: 6px;
@@ -118,6 +183,10 @@ body {
 }
 
 @media (max-width: 767px) {
+  /* anchor targets land below the fixed 4rem navbar */
+  html {
+    scroll-padding-top: 4rem;
+  }
   ::-webkit-scrollbar {
     display: none;
   }

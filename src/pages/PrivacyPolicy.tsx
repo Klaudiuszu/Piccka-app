@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Header */}
-      <div className="bg-dark-section py-16 px-4">
+      <div className="bg-dark-section py-12 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto">
           <Link
             to="/"
@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
           <p className="text-orange-brand text-xs font-semibold tracking-[0.3em] uppercase mb-3">
             Piccka — Mobilna pizzeria
           </p>
-          <h1 className="text-5xl sm:text-6xl font-black text-white uppercase leading-none tracking-tight">
+          <h1 className="text-[clamp(2rem,11vw,3.75rem)] font-black text-white uppercase leading-none tracking-tight">
             Polityka<br />
             <span className="text-orange-brand">prywatności</span>
           </h1>
@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
       </div>
 
       {/* Content */}
-      <div className="max-w-3xl mx-auto px-4 py-16">
+      <div className="max-w-3xl mx-auto px-4 py-10 sm:py-16">
         <div className="prose prose-sm max-w-none space-y-10">
 
           <section>
@@ -63,8 +63,8 @@ export default function PrivacyPolicy() {
                 "Rodzaj eventu",
                 "Treść wiadomości",
               ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-dark/60 text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-brand shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-dark/60 text-sm">
+                  <span className="w-1.5 h-1.5 mt-1.75 rounded-full bg-orange-brand shrink-0" />
                   {item}
                 </li>
               ))}
@@ -164,8 +164,8 @@ export default function PrivacyPolicy() {
                 "Prawo do przenoszenia danych",
                 "Prawo do wniesienia sprzeciwu wobec przetwarzania",
               ].map((right) => (
-                <li key={right} className="flex items-center gap-3 text-dark/60 text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-brand shrink-0" />
+                <li key={right} className="flex items-start gap-3 text-dark/60 text-sm">
+                  <span className="w-1.5 h-1.5 mt-1.75 rounded-full bg-orange-brand shrink-0" />
                   {right}
                 </li>
               ))}

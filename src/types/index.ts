@@ -1,7 +1,13 @@
+export type PizzaTag = "veg" | "spicy" | "classic";
+
+export type PizzaFilter = "all" | PizzaTag;
+
 export interface Pizza {
   id: string;
   name: string;
   image: string;
+  ingredients: string;
+  tags: PizzaTag[];
 }
 
 export interface Package {
@@ -23,7 +29,8 @@ export interface Review {
 export interface ContactFormData {
   name: string;
   email: string;
-  phone: string;
+  location: string;
+  guestCount: string;
   eventType: string;
   message: string;
 }

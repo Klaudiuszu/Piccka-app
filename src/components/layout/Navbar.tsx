@@ -34,9 +34,9 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-cream shadow-sm`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div
-          className={`flex items-center justify-between transition-all duration-500 ${scrolled ? "h-20" : "h-24"}`}
+          className={`flex items-center justify-between transition-all duration-500 ${scrolled ? "h-16 md:h-20" : "h-16 md:h-24"}`}
         >
           <a
             href="#home"
@@ -46,9 +46,9 @@ export default function Navbar() {
             <img
               src="/images/OnlyLogo.png"
               alt="Piccka logo"
-              className={`w-auto transition-all duration-500 ${scrolled ? "h-9" : "h-11"}`}
+              className={`w-auto transition-all duration-500 ${scrolled ? "h-9" : "h-9 md:h-11"}`}
             />
-            <span className="font-black  uppercase text-2xl text-orange-brand">
+            <span className="font-black uppercase text-xl md:text-2xl text-orange-brand">
               PICCKA
             </span>
           </a>
@@ -74,8 +74,9 @@ export default function Navbar() {
 
           <button
             onClick={() => dispatch(toggleNav())}
-            className="md:hidden flex flex-col gap-1.5 p-2 text-dark"
+            className="md:hidden flex flex-col items-center justify-center gap-1.5 w-11 h-11 -mr-2 text-dark"
             aria-label="Menu"
+            aria-expanded={isOpen}
           >
             <span
               className={`block h-0.5 w-6 bg-current transition-all duration-300 ${isOpen ? "rotate-45 translate-y-2" : ""}`}
@@ -93,7 +94,7 @@ export default function Navbar() {
       <div
         className={`md:hidden overflow-hidden transition-all duration-300 ${isOpen ? "max-h-96" : "max-h-0"}`}
       >
-        <nav className="flex flex-col px-6 pb-6 pt-2 gap-1 bg-cream border-t border-dark/10">
+        <nav className="flex flex-col px-4 sm:px-6 pb-6 pt-2 gap-1 bg-cream border-t border-dark/10">
           {navLinks.map((link) => (
             <a
               key={link.href}
