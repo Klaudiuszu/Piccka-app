@@ -126,9 +126,8 @@ function ContactSuccess({ onReset }: { onReset: () => void }) {
             <span className="text-accent">za wiadomość!</span>
           </h2>
           <p className="text-white/60 text-sm sm:text-base leading-relaxed max-w-md mx-auto lg:mx-0 mb-8">
-            Twoje zapytanie już do nas dotarło. Odezwiemy się najszybciej, jak
-            to możliwe — z{"\u00A0"}potwierdzeniem dostępności i{"\u00A0"}
-            szczegółami oferty.
+            Mamy Twoje zapytanie. Sprawdzimy, czy termin jest wolny,
+            i{"\u00A0"}odezwiemy się z{"\u00A0"}ofertą tak szybko, jak się da.
           </p>
           <button
             type="button"
