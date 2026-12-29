@@ -134,8 +134,17 @@ export default function CookieBanner() {
                 )}
               </div>
               <p className="text-dark/45 text-xs leading-relaxed">
-                Używamy plików cookie do obsługi formularza kontaktowego oraz
-                analizy ruchu na stronie. Możesz dostosować swoje preferencje poniżej.
+                W Twojej przeglądarce zapisujemy wyłącznie informację
+                o wybranych tu ustawieniach. Opcjonalne kategorie włączamy
+                tylko za Twoją zgodą — możesz ją zmienić w każdej chwili.
+                Szczegóły znajdziesz w{" "}
+                <Link
+                  to="/polityka-prywatnosci"
+                  className="text-orange-brand underline underline-offset-2"
+                >
+                  polityce prywatności
+                </Link>
+                .
               </p>
             </div>
 
@@ -150,8 +159,9 @@ export default function CookieBanner() {
                   </span>
                 </div>
                 <p className="text-dark/40 text-xs leading-relaxed">
-                  Wymagane do działania formularza kontaktowego i podstawowych
-                  funkcji strony. Nie mogą być wyłączone.
+                  Zapamiętanie Twojego wyboru z tego okna, żebyśmy nie pytali
+                  o niego przy każdej wizycie. Nie wymagają zgody i nie mogą
+                  być wyłączone.
                 </p>
               </div>
 
@@ -164,8 +174,8 @@ export default function CookieBanner() {
                   <Toggle checked={prefs.functional} onChange={() => toggle("functional")} />
                 </div>
                 <p className="text-dark/40 text-xs leading-relaxed">
-                  Zapamiętują Twoje preferencje i poprawiają komfort korzystania
-                  ze strony przy kolejnych wizytach.
+                  Dodatkowe udogodnienia zapamiętywane w przeglądarce. Obecnie
+                  nie korzystamy z takich mechanizmów.
                 </p>
               </div>
 
@@ -178,8 +188,9 @@ export default function CookieBanner() {
                   <Toggle checked={prefs.analytics} onChange={() => toggle("analytics")} />
                 </div>
                 <p className="text-dark/40 text-xs leading-relaxed">
-                  Pomagają nam zrozumieć, jak odwiedzający korzystają ze strony
-                  (liczba wizyt, czas spędzony na stronie).
+                  Statystyki odwiedzin (liczba wizyt, czas spędzony na stronie).
+                  Obecnie nie korzystamy z narzędzi analitycznych — jeśli je
+                  wdrożymy, zadziałają wyłącznie po Twojej zgodzie.
                 </p>
               </div>
             </div>
@@ -188,7 +199,7 @@ export default function CookieBanner() {
             <div className="shrink-0 px-6 pb-6 pt-3 flex flex-col sm:flex-row gap-2">
               <button
                 onClick={() => save({ functional: false, analytics: false })}
-                className="flex-1 py-3 sm:py-2.5 border border-dark/15 hover:border-dark/30 text-dark/40 hover:text-dark/70 text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
+                className="flex-1 py-3 sm:py-2.5 border border-dark/30 hover:border-dark/60 text-dark/70 hover:text-dark text-[10px] font-bold uppercase tracking-widest rounded-full transition-all duration-200"
               >
                 Odrzuć wszystkie
               </button>

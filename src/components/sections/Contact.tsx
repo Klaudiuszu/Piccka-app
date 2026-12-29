@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { company } from "../../data/company";
 import { useReveal } from "../../hooks/useReveal";
 import {
   resetForm,
@@ -345,6 +347,20 @@ function ContactForm() {
               >
                 {status === "loading" ? "Wysyłanie..." : "Wyślij zapytanie"}
               </button>
+
+              {/* RODO art. 13 — information given at the moment the data is collected */}
+              <p className="text-white/40 text-[11px] leading-relaxed text-center">
+                Administratorem danych jest {company.legalName || "Piccka"}.
+                Dane z formularza wykorzystamy wyłącznie do odpowiedzi na
+                Twoje zapytanie i przygotowania oferty. Więcej w{" "}
+                <Link
+                  to="/polityka-prywatnosci"
+                  className="text-white/70 underline underline-offset-2 hover:text-white"
+                >
+                  polityce prywatności
+                </Link>
+                .
+              </p>
             </form>
           </div>
         </div>
