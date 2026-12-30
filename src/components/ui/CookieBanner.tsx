@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "../../constants/events";
+import { INSTAGRAM_URL } from "../../constants/links";
+import InstagramIcon from "./InstagramIcon";
 
 const STORAGE_KEY = "piccka_cookie_consent";
 
@@ -65,6 +67,22 @@ export default function CookieBanner() {
       {/* Floating cookie button — bottom left (tablet/desktop only; phones use the footer links) */}
       {hasConsent && !open && (
         <div className="hidden sm:flex fixed bottom-6 left-6 z-50 flex-col items-center gap-2">
+          {/* Instagram link */}
+          <div className="group relative">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Piccka"
+              className="w-11 h-11 rounded-full bg-cream border border-orange-brand/30 flex items-center justify-center shadow-md hover:border-orange-brand hover:scale-105 transition-all duration-200"
+            >
+              <InstagramIcon className="w-5 h-5 text-orange-dark" />
+            </a>
+            <span className="pointer-events-none absolute bottom-0 left-13 whitespace-nowrap bg-dark text-cream text-[10px] font-semibold px-3 py-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              Instagram
+            </span>
+          </div>
+
           {/* Cookie settings button */}
           <div className="group relative">
             <button

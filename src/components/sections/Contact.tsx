@@ -214,10 +214,11 @@ function ContactForm() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                  <label htmlFor="contact-name" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                     Imię i nazwisko *
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     autoComplete="name"
@@ -228,10 +229,11 @@ function ContactForm() {
                   />
                 </div>
                 <div>
-                  <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                  <label htmlFor="contact-email" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                     Email *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     autoComplete="email"
@@ -246,10 +248,11 @@ function ContactForm() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                  <label htmlFor="contact-location" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                     Lokalizacja
                   </label>
                   <input
+                    id="contact-location"
                     type="text"
                     value={fields.location}
                     onChange={(e) => handleChange("location", e.target.value)}
@@ -258,10 +261,11 @@ function ContactForm() {
                   />
                 </div>
                 <div>
-                  <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                  <label htmlFor="contact-guests" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                     Liczba gości
                   </label>
                   <input
+                    id="contact-guests"
                     type="number"
                     min={0}
                     inputMode="numeric"
@@ -276,11 +280,12 @@ function ContactForm() {
               </div>
 
               <div>
-                <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                <label htmlFor="contact-event-type" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                   Rodzaj eventu *
                 </label>
                 <div className="relative">
                   <select
+                    id="contact-event-type"
                     required
                     value={fields.eventType}
                     onChange={(e) => handleChange("eventType", e.target.value)}
@@ -321,10 +326,11 @@ function ContactForm() {
               </div>
 
               <div>
-                <label className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
+                <label htmlFor="contact-message" className="block text-white/50 text-[10px] uppercase tracking-widest mb-1.5">
                   Wiadomość *
                 </label>
                 <textarea
+                  id="contact-message"
                   required
                   rows={4}
                   value={fields.message}

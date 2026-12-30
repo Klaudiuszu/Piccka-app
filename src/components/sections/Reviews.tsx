@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { INSTAGRAM_URL } from "../../constants/links";
 import { useReveal } from "../../hooks/useReveal";
 import { reviews } from "../../data/reviews";
+import InstagramIcon from "../ui/InstagramIcon";
 import ReviewCard from "../ui/ReviewCard";
 
 // Track has no explicit width → its width = the overflow container's width (block default).
@@ -9,6 +11,7 @@ import ReviewCard from "../ui/ReviewCard";
 
 const VISIBLE = 3;
 const MAX = reviews.length - VISIBLE; // max index for desktop
+const TRACK_PADDING = 16; // the mobile track's vertical padding (room for the card shadow)
 
 export default function Reviews() {
   const headerRef = useReveal();
@@ -19,27 +22,62 @@ export default function Reviews() {
   const nav = (dir: number) => setIndex((i) => Math.min(Math.max(i + dir, 0), MAX));
   const goTo = (i: number) => setIndex(i);
 
-  // Mobile: native horizontal scroll (swipe) — index follows the scroll position
+  // Mobile: native horizontal scroll (swipe) — index follows the scroll position.
+  // Reviews differ a lot in length, so the visible height follows the card(s) in view
+  // instead of reserving space for the longest one. The scroller itself must never
+  // change size: on iOS resizing a scroll-snap container mid-swipe cancels the snap
+  // and leaves the card off-centre. An outer clip is resized instead.
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const mobileClipRef = useRef<HTMLDivElement>(null);
+  const cardHeights = useRef<number[]>([]);
   const [mobileIndex, setMobileIndex] = useState(0);
-  const [mobileHeight, setMobileHeight] = useState<number | null>(null);
 
-  // Reviews differ a lot in length — the track follows the height of the current card
-  // instead of reserving space for the longest one.
-  useEffect(() => {
-    const card = mobileTrackRef.current?.children[mobileIndex]?.firstElementChild;
-    if (!(card instanceof HTMLElement)) return;
-    const observer = new ResizeObserver(() => {
-      if (card.offsetHeight > 0) setMobileHeight(card.offsetHeight);
-    });
-    observer.observe(card);
+  const mobilePosition = () => {
+    const el = mobileTrackRef.current;
+    if (!el || el.clientWidth === 0) return null;
+    // clamped: iOS reports out-of-range values while rubber-banding
+    return Math.min(
+      Math.max(el.scrollLeft / el.clientWidth, 0),
+      reviews.length - 1,
+    );
+  };
+
+  // Height is interpolated between the two cards in view, so it tracks the finger
+  // and neither card is cut off once the swipe settles.
+  const syncMobileHeight = useCallback(() => {
+    const clip = mobileClipRef.current;
+    const pos = mobilePosition();
+    if (!clip || pos === null) return;
+    const i = Math.floor(pos);
+    const from = cardHeights.current[i] ?? 0;
+    const to = cardHeights.current[i + 1] ?? from;
+    const height = from + (to - from) * (pos - i);
+    if (height > 0) {
+      clip.style.height = `${Math.round(height) + TRACK_PADDING}px`;
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const track = mobileTrackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children).map(
+      (slide) => slide.firstElementChild as HTMLElement,
+    );
+    const measure = () => {
+      cardHeights.current = cards.map((card) => card.offsetHeight);
+      syncMobileHeight();
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, [mobileIndex]);
+  }, [syncMobileHeight]);
 
   const handleMobileScroll = () => {
-    const el = mobileTrackRef.current;
-    if (!el || el.clientWidth === 0) return;
-    setMobileIndex(Math.round(el.scrollLeft / el.clientWidth));
+    const pos = mobilePosition();
+    if (pos === null) return;
+    setMobileIndex(Math.round(pos));
+    syncMobileHeight();
   };
 
   const scrollMobile = (i: number) => {
@@ -135,20 +173,21 @@ export default function Reviews() {
 
         {/* ── Mobile carousel (1 card, native swipe via scroll-snap) ─────── */}
         <div className="sm:hidden">
-          <div
-            ref={mobileTrackRef}
-            onScroll={handleMobileScroll}
-            className="flex items-start overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain -mx-4 py-2 transition-[height] duration-300 ease-out"
-            style={{
-              // +16px = the track's vertical padding (room for the card shadow)
-              height: mobileHeight !== null ? mobileHeight + 16 : undefined,
-            }}
-          >
-            {reviews.map((r) => (
-              <div key={r.id} className="snap-center shrink-0 basis-full px-4">
-                <ReviewCard review={r} />
-              </div>
-            ))}
+          <div ref={mobileClipRef} className="-mx-4 overflow-hidden">
+            <div
+              ref={mobileTrackRef}
+              onScroll={handleMobileScroll}
+              className="flex items-start overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain py-2"
+            >
+              {reviews.map((r) => (
+                <div
+                  key={r.id}
+                  className="snap-center snap-always shrink-0 basis-full px-4"
+                >
+                  <ReviewCard review={r} />
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center justify-between gap-3 mt-4">
@@ -217,19 +256,30 @@ export default function Reviews() {
           ))}
         </div>
 
-        {/* Weselezklasa link */}
+        {/* Weselezklasa + Instagram links */}
         <div className="text-center mt-10">
           <p className="text-dark-soft/50 text-sm mb-4">
-            Znajdziesz nas też na portalu Wesele z Klasą
+            Znajdziesz nas też na portalu Wesele z Klasą i na Instagramie
           </p>
-          <a
-            href="https://www.weselezklasa.pl/ogloszenia-weselne/piccka-mobilna-pizzeria,59826/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white border border-orange-brand/20 rounded-full px-6 py-3 text-sm text-orange-brand font-semibold shadow-sm hover:shadow-md hover:border-orange-brand/50 transition-all duration-200"
-          >
-            ⭐ Piccka — mobilna pizzeria na wesele
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.weselezklasa.pl/ogloszenia-weselne/piccka-mobilna-pizzeria,59826/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white border border-orange-brand/20 rounded-full px-6 py-3 text-sm text-orange-brand font-semibold shadow-sm hover:shadow-md hover:border-orange-brand/50 transition-all duration-200"
+            >
+              ⭐ Piccka — mobilna pizzeria na wesele
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white border border-orange-brand/20 rounded-full px-6 py-3 text-sm text-orange-brand font-semibold shadow-sm hover:shadow-md hover:border-orange-brand/50 transition-all duration-200"
+            >
+              <InstagramIcon className="w-4 h-4" />
+              Piccka na Instagramie
+            </a>
+          </div>
         </div>
       </div>
     </section>

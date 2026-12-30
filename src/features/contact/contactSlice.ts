@@ -28,17 +28,22 @@ export const submitContact = createAsyncThunk(
       import.meta.env.VITE_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
       {
-        from_name:   data.name,
-        from_email:  data.email,
-        location:    data.location,
+        from_name:   data.name.trim(),
+        from_email:  data.email.trim(),
+        location:    data.location.trim(),
         guest_count: data.guestCount,
         event_type:  data.eventType,
-        message:     data.message,
+        message:     data.message.trim(),
       },
       import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
     );
     return true;
-  }
+  },
+  {
+    // A second submit while the first is still in flight would send the email twice
+    condition: (_, { getState }) =>
+      (getState() as { contact: ContactState }).contact.status !== 'loading',
+  },
 );
 
 const contactSlice = createSlice({

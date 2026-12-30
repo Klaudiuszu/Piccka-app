@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "../../constants/events";
+import { INSTAGRAM_URL } from "../../constants/links";
+import InstagramIcon from "../ui/InstagramIcon";
 
 export default function Footer() {
   return (
@@ -8,6 +10,15 @@ export default function Footer() {
 
       {/* Phones: replaces the floating cookie / privacy buttons, which covered the content */}
       <div className="sm:hidden flex flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 pt-6 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/50">
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-2 inline-flex items-center gap-1.5"
+        >
+          <InstagramIcon className="w-4 h-4" />
+          Instagram
+        </a>
         <Link to="/polityka-prywatnosci" className="py-2">
           Polityka prywatności
         </Link>
