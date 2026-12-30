@@ -22,7 +22,7 @@ export default function Reviews() {
   const nav = (dir: number) => setIndex((i) => Math.min(Math.max(i + dir, 0), MAX));
   const goTo = (i: number) => setIndex(i);
 
-  // Mobile: native horizontal scroll (swipe) — index follows the scroll position.
+  // Mobile: native horizontal scroll (swipe); index follows the scroll position.
   // Reviews differ a lot in length, so the visible height follows the card(s) in view
   // instead of reserving space for the longest one. The scroller itself must never
   // change size: on iOS resizing a scroll-snap container mid-swipe cancels the snap
@@ -268,7 +268,7 @@ export default function Reviews() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white border border-orange-brand/20 rounded-full px-6 py-3 text-sm text-orange-brand font-semibold shadow-sm hover:shadow-md hover:border-orange-brand/50 transition-all duration-200"
             >
-              ⭐ Piccka — mobilna pizzeria na wesele
+              ⭐ Piccka na Weselu z Klasą
             </a>
             <a
               href={INSTAGRAM_URL}

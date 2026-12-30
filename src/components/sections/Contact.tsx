@@ -189,7 +189,7 @@ function ContactForm() {
               >
                 <img
                   src="/images/pizzaE.jpg"
-                  alt="Piccka — mobilna pizzeria"
+                  alt="Piccka, mobilna pizzeria"
                   loading="lazy"
                   className="w-full h-auto object-cover block"
                   style={{ aspectRatio: "0.75" }}
@@ -335,7 +335,7 @@ function ContactForm() {
                   rows={4}
                   value={fields.message}
                   onChange={(e) => handleChange("message", e.target.value)}
-                  placeholder="Napisz o swojej imprezie — data, dodatkowe szczegóły..."
+                  placeholder="Napisz o swojej imprezie: data, dodatkowe szczegóły..."
                   className="w-full bg-white/10 border border-white/15 focus:border-accent text-white placeholder-white/25 rounded-xl px-4 py-3 text-base sm:text-sm outline-none transition-colors resize-none"
                 />
               </div>
@@ -354,7 +354,7 @@ function ContactForm() {
                 {status === "loading" ? "Wysyłanie..." : "Wyślij zapytanie"}
               </button>
 
-              {/* RODO art. 13 — information given at the moment the data is collected */}
+              {/* RODO art. 13: information given at the moment the data is collected */}
               <p className="text-white/40 text-[11px] leading-relaxed text-center">
                 Administratorem danych jest {company.legalName || "Piccka"}.
                 Dane z formularza wykorzystamy wyłącznie do odpowiedzi na

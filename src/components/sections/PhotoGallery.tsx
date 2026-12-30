@@ -3,25 +3,25 @@ import { useReveal } from "../../hooks/useReveal";
 const photos = [
   {
     src: "/images/pizzaA.jpg",
-    alt: "Piccka — pizza na wesele",
+    alt: "Piccka, pizza na wesele",
     widthClass: "sm:w-[20%]",
     alignClass: "sm:self-end",
   },
   {
     src: "/images/pizzaB.jpg",
-    alt: "Piccka — pizza neapolitańska",
+    alt: "Piccka, pizza neapolitańska",
     widthClass: "sm:w-[30%]",
     alignClass: "sm:self-center",
   },
   {
     src: "/images/pizzaC.jpg",
-    alt: "Piccka — event firmowy",
+    alt: "Piccka, event firmowy",
     widthClass: "sm:w-[20%]",
     alignClass: "sm:self-start",
   },
   {
     src: "/images/pizzaD.webp",
-    alt: "Piccka — mobilna pizzeria",
+    alt: "Piccka, mobilna pizzeria",
     widthClass: "sm:w-[30%]",
     alignClass: "sm:self-center",
   },

@@ -86,7 +86,7 @@ export default function PrivacyPolicy() {
             Powrót na stronę główną
           </Link>
           <p className="text-orange-brand text-xs font-semibold tracking-[0.3em] uppercase mb-3">
-            Piccka — Mobilna pizzeria
+            Piccka · Mobilna pizzeria
           </p>
           <h1 className="text-[clamp(2rem,11vw,3.75rem)] font-black text-white uppercase leading-none tracking-tight">
             Polityka<br />
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
               <Strong>{company.legalName || company.brand}</Strong>
               {company.legalName && <> (marka: {company.brand})</>}
               {administratorDetails.length > 0 && <>, {administratorDetails.join(", ")}</>}
-              {" "}— dalej: „Administrator”.
+              {" "}(dalej: „Administrator”).
             </p>
             <p>
               W sprawach dotyczących danych osobowych możesz skontaktować się z nami
@@ -151,21 +151,21 @@ export default function PrivacyPolicy() {
             <Bullets
               items={[
                 <>
-                  <Strong>Odpowiedź na zapytanie i przygotowanie oferty</Strong> — art. 6
+                  <Strong>Odpowiedź na zapytanie i przygotowanie oferty</Strong>: art. 6
                   ust. 1 lit. b RODO (działania podejmowane na Twoje żądanie przed
                   zawarciem umowy).
                 </>,
                 <>
-                  <Strong>Zawarcie i wykonanie umowy</Strong> o obsługę wydarzenia — art. 6
+                  <Strong>Zawarcie i wykonanie umowy</Strong> o obsługę wydarzenia: art. 6
                   ust. 1 lit. b RODO.
                 </>,
                 <>
                   <Strong>Obowiązki podatkowe i księgowe</Strong>, jeżeli dojdzie do
-                  zawarcia umowy — art. 6 ust. 1 lit. c RODO.
+                  zawarcia umowy: art. 6 ust. 1 lit. c RODO.
                 </>,
                 <>
                   <Strong>Ustalenie, dochodzenie lub obrona roszczeń</Strong> oraz
-                  zapewnienie bezpieczeństwa i poprawnego działania strony — art. 6
+                  zapewnienie bezpieczeństwa i poprawnego działania strony: art. 6
                   ust. 1 lit. f RODO (prawnie uzasadniony interes Administratora).
                 </>,
               ]}
@@ -186,17 +186,17 @@ export default function PrivacyPolicy() {
             <Bullets
               items={[
                 <>
-                  <Strong>EmailJS Pte. Ltd.</Strong> (emailjs.com) — usługa, która
+                  <Strong>EmailJS Pte. Ltd.</Strong> (emailjs.com): usługa, która
                   przekazuje treść formularza kontaktowego na naszą skrzynkę e-mail,
                 </>,
                 <>
-                  <Strong>Google</Strong> — dostawca naszej poczty elektronicznej (Gmail)
+                  <Strong>Google</Strong>: dostawca naszej poczty elektronicznej (Gmail)
                   oraz czcionek wyświetlanych na stronie (Google Fonts),
                 </>,
                 <>
-                  <Strong>Vercel Inc.</Strong> — dostawca hostingu, na którym działa strona,
+                  <Strong>Vercel Inc.</Strong>: dostawca hostingu, na którym działa strona,
                 </>,
-                "podmioty świadczące na naszą rzecz usługi księgowe — jeżeli dojdzie do zawarcia umowy.",
+                "podmioty świadczące na naszą rzecz usługi księgowe, jeżeli dojdzie do zawarcia umowy.",
               ]}
             />
             <p>
@@ -214,7 +214,7 @@ export default function PrivacyPolicy() {
               Europejskim Obszarem Gospodarczym, m.in. w Stanach Zjednoczonych.
               Dane są wtedy przekazywane na podstawie decyzji Komisji Europejskiej
               stwierdzającej odpowiedni stopień ochrony (program „Ramy ochrony
-              danych UE–USA”) albo standardowych klauzul umownych zatwierdzonych
+              danych UE-USA”) albo standardowych klauzul umownych zatwierdzonych
               przez Komisję Europejską. Informację o stosowanych zabezpieczeniach
               możesz uzyskać, pisząc na adres <Mail />.
             </p>
@@ -225,10 +225,10 @@ export default function PrivacyPolicy() {
           <Section title="6. Jak długo przechowujemy dane">
             <Bullets
               items={[
-                "Zapytania, po których nie doszło do zawarcia umowy — przez czas prowadzenia korespondencji, nie dłużej niż 3 lata od ostatniego kontaktu.",
-                "Dane związane z zawartą umową — przez czas jej wykonywania, a następnie do upływu terminu przedawnienia roszczeń.",
-                "Dokumenty księgowe — przez okres wymagany przepisami podatkowymi (co do zasady 5 lat od końca roku, w którym upłynął termin płatności podatku).",
-                "Logi serwera — przez okres stosowany przez dostawcę hostingu.",
+                "Zapytania, po których nie doszło do zawarcia umowy: przez czas prowadzenia korespondencji, nie dłużej niż 3 lata od ostatniego kontaktu.",
+                "Dane związane z zawartą umową: przez czas jej wykonywania, a następnie do upływu terminu przedawnienia roszczeń.",
+                "Dokumenty księgowe: przez okres wymagany przepisami podatkowymi (co do zasady 5 lat od końca roku, w którym upłynął termin płatności podatku).",
+                "Logi serwera: przez okres stosowany przez dostawcę hostingu.",
               ]}
             />
           </Section>
@@ -245,7 +245,7 @@ export default function PrivacyPolicy() {
                 "ograniczenia przetwarzania,",
                 "przenoszenia danych,",
                 "wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,",
-                "cofnięcia zgody w dowolnym momencie — jeżeli przetwarzanie odbywa się na jej podstawie; cofnięcie nie wpływa na zgodność z prawem przetwarzania sprzed cofnięcia.",
+                "cofnięcia zgody w dowolnym momencie, jeżeli przetwarzanie odbywa się na jej podstawie; cofnięcie nie wpływa na zgodność z prawem przetwarzania sprzed cofnięcia.",
               ]}
             />
             <p>
@@ -291,11 +291,11 @@ export default function PrivacyPolicy() {
             </div>
             <p>
               Podstawą zapisu informacji na Twoim urządzeniu jest art. 399 ustawy
-              z dnia 12 lipca 2024 r. — Prawo komunikacji elektronicznej.
+              Prawo komunikacji elektronicznej z dnia 12 lipca 2024 r.
               Mechanizmy inne niż niezbędne uruchamiamy wyłącznie za Twoją zgodą.
             </p>
             <p>
-              Ustawienia możesz zmienić w każdej chwili — na stronie głównej
+              Ustawienia możesz zmienić w każdej chwili. Na stronie głównej
               wybierz „Ustawienia cookies” (link w stopce lub ikona ciasteczka
               w lewym dolnym rogu). Zapisane informacje możesz też usunąć
               w ustawieniach swojej przeglądarki.
@@ -304,7 +304,7 @@ export default function PrivacyPolicy() {
               <Strong>Czcionki Google Fonts.</Strong> Strona pobiera czcionki
               z serwerów Google. W tym celu Twoja przeglądarka łączy się
               z Google i przekazuje mu Twój adres IP. Podstawą jest art. 6 ust. 1
-              lit. f RODO — nasz uzasadniony interes w czytelnym i spójnym
+              lit. f RODO, czyli nasz uzasadniony interes w czytelnym i spójnym
               wyświetlaniu strony.
             </p>
           </Section>

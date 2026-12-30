@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-// Pizza geometry — all slices share the same SVG coordinate space (200×240)
+// Pizza geometry: all slices share the same SVG coordinate space (200×240)
 // Tip of every slice sits at (TX, TY); the crust faces up (toward y=0)
 const TX = 134, TY = 190;
 const RO = 128;   // outer radius (crust edge)
@@ -206,7 +206,7 @@ export default function Pizzas() {
           </p>
         </div>
 
-        {/* Desktop — pizza with floating labels */}
+        {/* Desktop: pizza with floating labels */}
         <div className="hidden lg:flex justify-center">
           <div className="relative" style={{ width: '700px', height: '560px' }}>
 
@@ -297,7 +297,7 @@ export default function Pizzas() {
           </div>
         </div>
 
-        {/* Mobile — simple list */}
+        {/* Mobile: simple list */}
         <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
           {slices.map((s) => (
             <div key={s.id} className="bg-white rounded-xl p-4 border border-orange-brand/10">

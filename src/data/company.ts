@@ -1,5 +1,5 @@
 /**
- * Dane administratora danych osobowych — wyświetlane w polityce prywatności
+ * Dane administratora danych osobowych, wyświetlane w polityce prywatności
  * i w klauzuli pod formularzem kontaktowym.
  *
  * RODO (art. 13 ust. 1 lit. a) wymaga podania tożsamości i danych kontaktowych
@@ -8,7 +8,7 @@
  */
 export const company = {
   /** Nazwa handlowa */
-  brand: "Piccka — Mobilna Pizzeria Neapolitańska",
+  brand: "Piccka Mobilna Pizzeria Neapolitańska",
   /** Pełna nazwa przedsiębiorcy, np. "Jan Kowalski prowadzący działalność gospodarczą pod firmą Piccka Jan Kowalski" */
   legalName: "",
   /** Adres siedziby / miejsca wykonywania działalności, np. "ul. Przykładowa 1, 00-001 Warszawa" */

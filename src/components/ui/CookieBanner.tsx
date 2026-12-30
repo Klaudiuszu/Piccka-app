@@ -45,7 +45,7 @@ export default function CookieBanner() {
     }
   }, []);
 
-  // On phones the floating buttons are hidden — the footer link opens the settings instead
+  // On phones the floating buttons are hidden; the footer link opens the settings instead
   useEffect(() => {
     const openSettings = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, openSettings);
@@ -64,7 +64,7 @@ export default function CookieBanner() {
 
   return (
     <>
-      {/* Floating cookie button — bottom left (tablet/desktop only; phones use the footer links) */}
+      {/* Floating cookie button, bottom left (tablet/desktop only; phones use the footer links) */}
       {hasConsent && !open && (
         <div className="hidden sm:flex fixed bottom-6 left-6 z-50 flex-col items-center gap-2">
           {/* Instagram link */}
@@ -126,7 +126,7 @@ export default function CookieBanner() {
       {/* Modal */}
       {open && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-end sm:justify-start p-4 sm:p-6">
-          {/* Backdrop — no blur for performance */}
+          {/* Backdrop, no blur for performance */}
           <div
             className="absolute inset-0 bg-dark/30"
             onClick={() => hasConsent && setOpen(false)}
@@ -154,7 +154,7 @@ export default function CookieBanner() {
               <p className="text-dark/45 text-xs leading-relaxed">
                 W Twojej przeglądarce zapisujemy wyłącznie informację
                 o wybranych tu ustawieniach. Opcjonalne kategorie włączamy
-                tylko za Twoją zgodą — możesz ją zmienić w każdej chwili.
+                tylko za Twoją zgodą. Możesz ją zmienić w każdej chwili.
                 Szczegóły znajdziesz w{" "}
                 <Link
                   to="/polityka-prywatnosci"
@@ -166,7 +166,7 @@ export default function CookieBanner() {
               </p>
             </div>
 
-            {/* Categories — the only part that scrolls on short screens, so the buttons stay visible */}
+            {/* Categories: the only part that scrolls on short screens, so the buttons stay visible */}
             <div data-lenis-prevent className="min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-5">
               {/* Niezbędne */}
               <div>
@@ -207,7 +207,7 @@ export default function CookieBanner() {
                 </div>
                 <p className="text-dark/40 text-xs leading-relaxed">
                   Statystyki odwiedzin (liczba wizyt, czas spędzony na stronie).
-                  Obecnie nie korzystamy z narzędzi analitycznych — jeśli je
+                  Obecnie nie korzystamy z narzędzi analitycznych. Jeśli je
                   wdrożymy, zadziałają wyłącznie po Twojej zgodzie.
                 </p>
               </div>
